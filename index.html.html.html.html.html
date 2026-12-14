@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vận hành Base Sông Đà 5</title>
+<meta name="claude:search" content="Báo cáo cho Ban Lãnh đạo về tình hình vận hành và mức độ sử dụng hệ thống Base tại một doanh nghiệp xây lắp. Gồm ba tab: vận hành từng bộ ứng dụng, mức độ sử dụng theo ứng dụng và nhân sự, đánh giá theo ba chỉ số. Giao diện sáng, xanh dương, nhiều bảng, thanh tiến độ và biểu đồ bong bóng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0d121c);--panel:light-dark(#fff,#151c2a);--soft:light-dark(#f0f3f8,#1b2436);--line:light-dark(#e2e7ef,#26314a);--ink:light-dark(#16202f,#e7ecf4);--muted:light-dark(#5b6678,#9aa6ba);--brand:light-dark(#1e88e5,#5aa9f0);--brand-s:light-dark(#e3f0fc,#16263d);--po:light-dark(#d97706,#f0a23b);--po-s:light-dark(#fdf1e1,#2d2212);--po-ink:light-dark(#9a5204,#f0a23b);--core:light-dark(#0e9f6e,#34d399);--core-s:light-dark(#e4f6ee,#10291f);--core-ink:light-dark(#08714e,#34d399);--danger:light-dark(#e11d48,#fb7185);--danger-s:light-dark(#ffe4e6,#4c0519);--danger-ink:light-dark(#be123c,#fda4af);--fd:light-dark(#475569,#a3b1c6);--fd-s:light-dark(#eef1f5,#1d2535);--app:light-dark(#7c3aed,#a78bfa);--app-s:light-dark(#f2ecfe,#241c3d);--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}html{scroll-padding-top:150px}
+.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.ok{background:var(--core-s);color:var(--core-ink)}.wa{background:var(--po-s);color:var(--po-ink)}.bad{background:var(--danger-s);color:var(--danger-ink)}.ne{background:var(--fd-s);color:var(--fd)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--muted);font-size:12px}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:0!important}.stack tr.grp td::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').tHead;c.dataset.l=h&&h.rows[0].cells[i]?h.rows[0].cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:54px}
+.logo{font-weight:800;color:var(--brand);font-size:19px}.top span{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{margin:26px auto 18px;padding:28px;background:linear-gradient(135deg,var(--brand-s),var(--panel) 55%)}
+.eye{color:var(--brand);font-weight:700;font-size:13px}
+.hero h1{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin:8px 0 12px}
+.hero p{max-width:860px;color:var(--muted);margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips b{font-weight:500;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.ind div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:12px;padding:14px}
+.ind small{color:var(--muted);font-weight:700;font-size:12px}.ind h3{font-size:16px;margin:4px 0 6px}.ind p{margin:0;color:var(--muted);font-size:13.5px}.ind em{display:block;font-style:normal;border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;font-size:13.5px}
+</style>
+<header class="top"><div class="wrap"><div class="logo">Base.vn</div><span>Báo cáo vận hành &amp; sử dụng hệ thống · Công ty Cổ phần Sông Đà 5</span></div></header>
+<div class="wrap">
+<section class="hero card">
+<div class="eye">Báo cáo Ban Lãnh đạo · Kỳ 22/06 – 14/12/2026</div>
+<h1>Tình hình vận hành và sử dụng hệ thống Base tại Sông Đà 5</h1>
+<p>Báo cáo đánh giá việc vận hành các ứng dụng Base đã triển khai tại Sông Đà 5 theo 3 bộ giải pháp: Work (Service, Wework), HRM (Công, Lương, Hồ sơ nhân sự), Văn bản &amp; Thông tin (Sign, Office, Booking, Meeting, Inside, Asset), dựa trên dữ liệu thật trên hệ thống. Mỗi ứng dụng được đo theo ba chỉ số dưới đây; đánh giá tổng quan ở mục 3.</p>
+<div class="chips"><b>Dữ liệu nghiệp vụ: từ kickoff 22/06 – 14/12/2026</b><b>Truy cập: 30 ngày gần nhất (13/11 – 12/12/2026)</b><b>Nguồn: báo cáo trên từng app Base &amp; Power BI Activeness</b></div>
+<div class="ind">
+<div><small>Chỉ số 1</small><h3>Độ phủ người dùng</h3><p>Bao nhiêu nhân sự có tài khoản và thực sự vào hệ thống.</p><em>Số người truy cập, số ngày truy cập, số app mỗi người</em></div>
+<div><small>Chỉ số 2</small><h3>Khối lượng nghiệp vụ số hoá</h3><p>Dữ liệu phát sinh so với các hạng mục đã thiết lập: setup nào đang chạy thật, setup nào đã dựng nhưng chưa dùng.</p><em>Số hạng mục có dữ liệu / đã setup; số phiếu, việc, đơn, bảng lương</em></div>
+<div><small>Chỉ số 3</small><h3>Tuân thủ thời hạn</h3><p>Phiếu, việc và các bước phê duyệt có được xử lý trong thời hạn đã cấu hình không.</p><em>% quá hạn, % hoàn thành muộn, bước đang giữ phiếu quá hạn</em></div>
+</div>
+</section>
+</div>
+
+<style>
+.steps{position:sticky;top:54px;z-index:15;background:var(--bg);padding:8px 0}
+.steps .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:6px}
+.steps a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);border:1px solid transparent;min-height:44px}
+.steps a i{font-style:normal;flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--panel);color:var(--muted)}
+.steps a b{display:block;font-size:14px}.steps a small{display:block;color:var(--muted);font-size:12px}
+.steps a[aria-selected=true]{background:var(--panel);border-color:var(--brand)}.steps a[aria-selected=true] i{background:var(--brand);color:#fff}.steps a[aria-selected=true] b{color:var(--brand)}
+.steps a:focus-visible{outline:2px solid var(--brand)}
+@media(max-width:760px){.steps a small{display:none}.steps a{flex-direction:column;gap:2px;text-align:center;padding:6px 4px}.steps a b{font-size:12px}}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.sub a{font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none}
+.sec{margin:34px 0 10px}.sec small{color:var(--brand);font-weight:700;font-size:12.5px}.sec h2{display:flex;gap:10px;align-items:center;font-size:clamp(22px,3vw,27px);font-weight:800;margin-top:4px}
+.sec h2 i{font-style:normal;flex:none;background:var(--brand);color:#fff;border-radius:8px;font-size:14px;padding:5px 7px}
+.lead{color:var(--muted);max-width:880px;margin:6px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;background:var(--soft);padding:9px 10px;white-space:nowrap}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr.grp td{background:var(--soft);font-weight:700;font-size:12.5px;color:var(--muted);text-transform:uppercase}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;display:flex;min-width:70px}.bar span{display:block;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin-bottom:12px}
+.kpis div{background:var(--soft);border-radius:11px;padding:11px 13px}.kpis b{display:block;font-size:24px;font-weight:800}.kpis span{color:var(--muted);font-size:13px}
+.box{padding:16px;margin-bottom:16px;border-left:4px solid var(--brand)}.box.p{border-left-color:var(--app)}.box.h{border-left-color:var(--core)}
+.box h3{font-size:18px;margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:6px 0 10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+ul.note{margin:12px 0 4px;padding-left:20px}ul.note li{margin-bottom:6px}
+.src{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.call{background:var(--po-s);border-radius:11px;padding:11px 14px;margin:12px 0;font-size:14px}.call b{color:var(--po-ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:14px}
+</style>
+<nav class="steps"><div class="wrap"><div class="in" role="tablist">
+<a href="#t1" role="tab" data-t="1"><i>1</i><span><b>Tình hình vận hành</b><small>Các bộ ứng dụng &amp; phê duyệt</small></span></a>
+<a href="#t2" role="tab" data-t="2"><i>2</i><span><b>Mức độ sử dụng</b><small>Theo ứng dụng &amp; nhân sự</small></span></a>
+<a href="#t3" role="tab" data-t="3"><i>3</i><span><b>Đánh giá tổng quan</b><small>Theo 3 chỉ số</small></span></a>
+</div></div></nav>
+
+<main class="wrap">
+<!-- ============ TAB 1 ============ -->
+<section id="p1" data-p="1">
+<div class="sub"><a href="#s11">1.1 Tổng hợp</a><a href="#s12">1.2 Work</a><a href="#s13">1.3 HRM</a><a href="#s14">1.4 Văn bản &amp; Thông tin</a><a href="#s15">1.5 Phê duyệt</a></div>
+
+<div class="sec" id="s11"><small>1 · Tình hình vận hành các ứng dụng</small><h2><i>1.1</i>Tổng hợp các ứng dụng</h2></div>
+<p class="lead">Đánh giá dữ liệu phát sinh từ kickoff (22/06/2026) đến 14/12/2026 so với các hạng mục đã thiết lập. Một hạng mục được coi là "đang khai thác" khi có dữ liệu phát sinh đều trong kỳ.</p>
+<div class="tb scroll"><table class="stack" id="tSum"><thead><tr><th>Ứng dụng</th><th>Đã thiết lập</th><th>Dữ liệu phát sinh</th><th>Mức khai thác setup</th><th>Nhận định</th><th>Mức</th></tr></thead><tbody></tbody></table></div>
+<div class="call"><b>Lưu ý phê duyệt:</b> các bước duyệt đang giữ nhiều phiếu quá hạn nhất được tổng hợp riêng ở mục <a href="#s15">1.5 Lưu ý về phê duyệt</a>.</div>
+
+<div class="sec" id="s12"><small>1 · Tình hình vận hành các ứng dụng</small><h2><i>1.2</i>Bộ Work · Base Service &amp; Wework</h2></div>
+<h3 style="font-size:18px;margin:4px 0 10px">Base Service · Toàn bộ 48 quy trình</h3>
+<div class="card box">
+<div class="kpis"><div><b>1.905</b><span>Phiếu tạo từ 07/2026</span></div><div><b>491</b><span>Đã kết thúc (25,8%)</span></div><div><b>340</b><span>Đang quá hạn (17,8%)</span></div><div><b>39/48</b><span>Quy trình có dữ liệu</span></div></div>
+<div class="legend"><span><i style="background:var(--core)"></i>Đã kết thúc</span><span><i style="background:var(--brand)"></i>Đang xử lý, trong hạn</span><span><i style="background:var(--danger)"></i>Đang quá hạn</span></div>
+<div class="scroll"><table class="stack" id="tSvc"><thead><tr><th>Quy trình</th><th class="n">Phiếu</th><th class="n">Kết thúc</th><th class="n">Trong hạn</th><th class="n">Quá hạn</th><th>Cơ cấu</th><th>Đánh giá</th></tr></thead><tbody></tbody></table></div>
+<h3 style="font-size:15px;margin:18px 0 8px">Phiếu tạo mới theo tháng</h3>
+<div id="mon"></div>
+<ul class="note">
+<li><b>Nhóm tài chính chạy thật với khối lượng lớn:</b> 3 quy trình thanh toán nhà thầu phụ/đơn vị cung cấp có 743 phiếu (39% tổng phiếu), cùng thanh toán, tạm ứng, hoàn ứng nội bộ 175 phiếu. Đây cũng là nơi tập trung phiếu quá hạn (QT 1.1: 126, QT 1.2: 109, tạm ứng dự án: 30).</li>
+<li><b>Mua sắm, ủy quyền và thanh toán dự án đang vận hành đều:</b> QT 1.2 thanh toán (304 phiếu), mua sắm Công ty (111) và Dự án (93), ủy quyền ký HĐ mua sắm (80) và thầu phụ (46). Phiếu đang ở các bước Kế toán trưởng duyệt, KT ngân hàng lập UNC, Đàm phán và ký hợp đồng.</li>
+<li><b>Hành chính chạy tốt:</b> QT xử lý công văn đến có 232 phiếu, kết thúc 225 (97%); văn bản đi/nội bộ 27/30 kết thúc.</li>
+<li><b>Quy trình dựng nhưng không dùng:</b> 9 quy trình có 0 phiếu: 4 quy trình BIM (Trình duyệt hồ sơ, QLCL nội bộ, QL thiết kế dự án tổng thầu EPC, QL thiết kế dự án xây lắp), QT Quản lý tiến độ, QT Đầu tư XMTB, QT Kế hoạch đầu tư, QT phụ lục đầu thu, QT hoàn ứng nội bộ (Công ty). Nhóm HCNS 3.2 – 3.7 chỉ có phiếu thử trong tháng 8. Ngoài ra 2 quy trình đã ẩn còn 12 phiếu treo.</li>
+</ul>
+<p class="src">Nguồn: Service › Phiếu › Tất cả (1.905 phiếu), khảo sát 14/12/2026. "Kết thúc" là phiếu đã tới bước kết thúc; "Quá hạn" là phiếu chưa kết thúc và đã qua hạn của bước hiện tại.</p>
+</div>
+
+<h3 style="font-size:18px;margin:22px 0 10px">Base Wework · Quản lý công việc</h3>
+<div class="card box">
+<div class="kpis"><div><b>1.748</b><span>Công việc tạo từ 06/2026</span></div><div><b>15,8%</b><span>Hoàn thành muộn (211/1.338)</span></div><div><b>74</b><span>Quá hạn / 410 đang làm</span></div><div><b>34/39</b><span>Dự án &amp; phòng ban có việc</span></div></div>
+<div class="legend"><span><i style="background:var(--core)"></i>Đúng hạn 1.127</span><span><i style="background:var(--po)"></i>Hoàn thành muộn 211</span><span><i style="background:var(--brand)"></i>Đang xử lý 336</span><span><i style="background:var(--danger)"></i>Quá hạn 74</span></div>
+<div class="bar" style="height:12px;margin-bottom:14px"><span style="width:64.5%;background:var(--core)"></span><span style="width:12.1%;background:var(--po)"></span><span style="width:19.2%;background:var(--brand)"></span><span style="width:4.2%;background:var(--danger)"></span></div>
+<div class="grid2">
+<div class="tb scroll"><table id="tWw"><thead><tr><th>Dự án / phòng ban</th><th class="n">Việc</th><th class="n">Muộn</th><th class="n">Quá hạn</th><th class="n">Đang làm</th></tr></thead><tbody></tbody></table></div>
+<div class="tb scroll"><table id="tWt"><thead><tr><th>Loại không gian</th><th class="n">Có việc</th><th class="n">Việc</th><th class="n">Tỷ trọng</th></tr></thead><tbody></tbody></table></div>
+</div>
+<ul class="note">
+<li>Wework được dùng rộng ở khối văn phòng: Phòng HCNS (529 việc) và Phòng CƯ&amp;TB (320 việc) chiếm 49% tổng việc; 24 dự án/ban điều hành có việc, chủ yếu là việc đã hoàn thành.</li>
+<li><b>842 việc (48%) không có thời hạn</b>, nên tỷ lệ đúng hạn chưa phản ánh hết. Phòng CƯ&amp;TB còn 163 việc đang làm, Phòng KTKH 21 việc quá hạn.</li>
+<li>5 không gian được dựng nhưng chưa có việc: BTC DA Nhà máy Nhôm CNC AECOALU, Đoàn Thanh niên, BĐH DA thép Hòa Phát - Quảng Ngãi (bản trùng), Kết luận giao ban tuần/tháng, Kế hoạch an toàn tháng 8. Không gian "Kết luận giao ban" chưa có việc nào, tức giao việc sau giao ban chưa lên hệ thống.</li>
+<li>Gói Wework có 200 slot, đang dùng 197/200.</li>
+</ul>
+<p class="src">Nguồn: Wework › Báo cáo tổng hợp, theo ngày tạo 01/06 – 14/12/2026, gồm công việc và việc con; Dự án &amp; phòng ban › Tất cả (cho quản trị).</p>
+</div>
+
+<style>
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-bottom:14px}
+.chain div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--core);border-radius:12px;padding:12px 14px}
+.chain div.w{border-top-color:var(--po)}.chain div.b{border-top-color:var(--danger)}
+.chain small{font-size:12px;font-weight:700;color:var(--muted)}.chain b{display:block;font-size:16px;margin:3px 0}.chain div.w b{color:var(--po-ink)}.chain div.b b{color:var(--danger-ink)}.chain div:not(.w):not(.b) b{color:var(--core-ink)}.chain span{font-size:13px;color:var(--muted)}
+.box h3 small{font-weight:500;color:var(--muted);font-size:13px;margin:0 6px}
+</style>
+<div class="sec" id="s13"><small>1 · Tình hình vận hành các ứng dụng</small><h2><i>1.3</i>Bộ HRM · Công, Lương và Hồ sơ nhân sự</h2></div>
+<p class="lead">Công và Lương được đánh giá như một chuỗi nghiệp vụ liền mạch: ghi nhận công (Checkin) → đơn nghỉ, phân ca, làm thêm (Timeoff, Schedule) → tính và duyệt lương (Payroll), trên nền hồ sơ nhân sự (HRM).</p>
+<div class="chain">
+<div><small>Ghi nhận công</small><b>Dùng ổn định</b><span>65 nhân sự khối văn phòng có công T11</span></div>
+<div><small>Đơn từ &amp; phân ca</small><b>Đang dùng</b><span>91 đơn nghỉ, 332 bổ sung công, 83 làm thêm</span></div>
+<div class="w"><small>Tính &amp; duyệt lương</small><b>Đã sử dụng, cần chuẩn hoá</b><span>8/25 bảng đã duyệt, chưa có T10–T12</span></div>
+<div class="w"><small>Hồ sơ nhân sự</small><b>Đã sử dụng, cần chuẩn hoá</b><span>883 hồ sơ, 12 hợp đồng</span></div>
+</div>
+<div class="grid2">
+<div class="card box h"><h3>Nghiệp vụ Công<small>Checkin · Timeoff · Schedule</small><span class="pill ok">Khai thác ổn định</span></h3>
+<div class="tb scroll"><table class="stack"><thead><tr><th>Hạng mục đã thiết lập</th><th>Dữ liệu</th><th>Đánh giá</th></tr></thead><tbody>
+<tr><td>~18 lịch làm việc (Hành chính VP, Kho An Khánh, 14 lịch theo Ban điều hành/Ban thi công dự án, Lịch không chấm công…)</td><td>917 nhân sự trên bảng công T11; 65 người có công</td><td><span class="pill ok">Dùng ổn định</span></td></tr>
+<tr><td>11 loại đơn trong 5 nhóm (nghỉ phép năm 4 mẫu, nghỉ chế độ, làm việc ngoài VP/online, công tác, nghỉ không lương, BHXH)</td><td>91 đơn, 315 ca; 44 người có đơn</td><td><span class="pill ok">Đang dùng</span></td></tr>
+<tr><td>Phân ca lịch Hành chính, ~12 ca mẫu</td><td>76 người được phân ca T12</td><td><span class="pill ok">Đang dùng</span></td></tr>
+<tr><td>Đề xuất bổ sung công, làm thêm, đổi ca</td><td>332 / 83 / 2 đề xuất</td><td><span class="pill ok">Đang dùng</span></td></tr>
+</tbody></table></div>
+<ul class="note">
+<li>61/68 nhân sự lịch Hành chính VP CQCT và 4/4 Kho An Khánh có công trong T11, tổng khoảng 12.000 giờ công.</li>
+<li>Khoảng 800 nhân sự công trường được gán lịch dự án (Ban TC NM giấy bao bì 221, BĐH thép Hòa Phát 166, Ban TC Cầu ĐS Bến Thành 133…) nhưng 0 công trên Checkin.</li>
+<li>Đơn nghỉ: 76 đã duyệt, 2 từ chối, 10 đang chờ, 3 huỷ; thời gian xử lý trung bình 2 ngày 10 giờ (tháng 12: 1 ngày 15 giờ).</li>
+<li>Đề xuất trên Schedule: 332 bổ sung công, 83 làm thêm, 2 đổi ca.</li>
+</ul></div>
+<div class="card box h"><h3>Nghiệp vụ Lương<small>Payroll · HRM</small><span class="pill wa">Đã sử dụng, cần chuẩn hoá</span></h3>
+<div class="tb scroll"><table class="stack"><thead><tr><th>Chu kỳ</th><th class="n">Bảng</th><th class="n">Đã duyệt</th><th>Ghi chú</th></tr></thead><tbody>
+<tr><td>T06/2026</td><td class="n">5</td><td class="n">4</td><td>BL KT-KH, đơn giá định mức, TK ngân hàng</td></tr>
+<tr><td>T07/2026</td><td class="n">5</td><td class="n">2</td><td>"BL công ty T07" 667 NS chờ duyệt</td></tr>
+<tr><td>T08/2026</td><td class="n">5</td><td class="n">2</td><td>BL KT-KH T8 (Chính thức) đã duyệt</td></tr>
+<tr><td>T09/2026</td><td class="n">10</td><td class="n">0</td><td>9 bảng đang chạy, phần lớn tên "test"</td></tr>
+<tr><td>T10 – T12/2026</td><td class="n">0</td><td class="n">0</td><td>Chưa tạo chu kỳ lương</td></tr>
+</tbody></table></div>
+<ul class="note">
+<li>13 mẫu bảng lương: 1 mẫu chính (Bảng lương thực nhận), 12 mẫu phụ (KT-KH, làm thêm giờ, 8 mẫu KT-KH theo dự án, TK ngân hàng, đơn giá định mức).</li>
+<li>Tổng 25 bảng: 8 đã duyệt, 3 chờ duyệt, 14 đang chạy. Lương mới ở giai đoạn chạy thử cho Phòng KT-KH (~80 NS), chưa thay quy trình tính lương thực tế từ tháng 10.</li>
+<li>HRM có 883 hồ sơ nhân sự với nhiều trường mở rộng (chức danh BHXH, Đảng, vùng lương…), nhưng chỉ 12 hợp đồng; 873 nhân viên chưa có hợp đồng trên hệ thống.</li>
+</ul></div>
+</div>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-bottom:14px}
+.tiles div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tiles small{font-size:12px;font-weight:700;color:var(--muted)}.tiles b{display:block;font-size:26px;font-weight:800;margin:2px 0}.tiles span{font-size:13px;color:var(--muted)}
+</style>
+<div class="sec" id="s14"><small>1 · Tình hình vận hành các ứng dụng</small><h2><i>1.4</i>Bộ Văn bản &amp; Thông tin · Sign, Office, Booking, Meeting, Inside, Asset</h2></div>
+<p class="lead">Dữ liệu nghiệp vụ lấy từ báo cáo của từng app; số người dùng trung bình mỗi ngày tính trên 30 ngày gần nhất (13/11 – 12/12/2026).</p>
+<div class="tiles">
+<div><small>Sign</small><b>5.881</b><span>văn bản trình ký · 41 người ký</span></div>
+<div><small>Office</small><b>221</b><span>văn bản · 218 văn bản đến</span></div>
+<div><small>Booking</small><b>79</b><span>lượt đặt · 2 phòng họp, 1 xe</span></div>
+<div><small>Meeting</small><b>123</b><span>cuộc họp · 79 nội bộ, 29 giao ban</span></div>
+<div><small>Inside</small><b>7</b><span>kênh · 3 tương tác/7 ngày</span></div>
+<div><small>Asset</small><b>0</b><span>tài sản trên bản mới</span></div>
+</div>
+<div class="tb scroll"><table class="stack"><thead><tr><th>Ứng dụng</th><th>Chức năng</th><th>Dữ liệu phát sinh</th><th class="n">Người dùng TB/ngày</th><th>Mức</th></tr></thead><tbody id="tInfo"></tbody></table></div>
+<ul class="note">
+<li><b>Sign</b> phát sinh chủ yếu từ các bước ký trong Service (Hội đồng duyệt giá, TP/PTP duyệt, TGĐ duyệt…). 257 lượt từ chối; chưa có lượt ký nào xác thực bằng OTP hoặc mật khẩu.</li>
+<li><b>Office</b> mới dùng làm kho lưu công văn đến (từ TCT Sông Đà, chủ đầu tư…), bản mới nhất ngày 12/12. Văn bản đi và thông báo đang xử lý qua Service, chưa ban hành trên Office.</li>
+<li><b>Meeting</b>: 123 cuộc họp năm 2026, gồm 79 cuộc nội bộ Sông Đà 5 và 44 buổi làm việc với Base. Họp giao ban Công ty tổ chức đều trên Meeting từ 14/07: 29 cuộc (19 giao ban tuần, 5 giao ban tháng), gần nhất 14/12, mỗi cuộc 50 – 58 thành viên, 16 cuộc có kết luận. Ngoài giao ban còn họp chi bộ, Đảng bộ, phòng ban, dự án; 127 nhân sự từng tham gia, thời lượng trung bình 125 phút.</li>
+<li><b>Asset</b> đã bàn giao ngày 24/09 nhưng bản mới chưa có tài sản (dữ liệu chưa chuyển từ bản cũ).</li>
+</ul>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:10px;margin-bottom:14px}
+.two div{background:var(--brand-s);border-radius:12px;padding:14px}.two b{display:block;margin-bottom:5px}.two p{margin:0;font-size:14px}
+</style>
+<div class="sec" id="s15"><small>1 · Tình hình vận hành các ứng dụng</small><h2><i>1.5</i>Lưu ý về phê duyệt trên hệ thống</h2></div>
+<div class="card box" style="border-left:0;border-top:3px solid var(--brand)">
+<div class="eye" style="margin-bottom:10px">Hai điểm lưu ý</div>
+<div class="two">
+<div><b>1 · 4 bước đang giữ 266/340 phiếu quá hạn</b><p>TGĐ phê duyệt: 129 phiếu đang chờ, 113 quá hạn. Kế toán ngân hàng lập UNC: 106 phiếu, 105 quá hạn. Chờ hoàn ứng: 29 phiếu, 27 quá hạn. KT dự án hạch toán: 25 phiếu, 21 quá hạn.</p></div>
+<div><b>2 · Kết luận giao ban chưa chuyển thành việc trên Wework</b><p>29 cuộc giao ban tuần/tháng đã tổ chức trên Meeting (16 cuộc có kết luận), nhưng không gian Wework "Kết luận giao ban tuần, tháng và nhiệm vụ trọng tâm" chưa có việc nào. Kế toán trưởng đang giữ 196 phiếu chờ duyệt (8 quá hạn).</p></div>
+</div>
+<div class="scroll"><table class="stack" id="tAp"><thead><tr><th>Bước đang giữ phiếu</th><th class="n">Phiếu đang chờ</th><th class="n">Quá hạn</th><th>% quá hạn</th></tr></thead><tbody></tbody></table></div>
+<p class="src">Nguồn: Service › Phiếu › Tất cả, bước hiện tại của 1.414 phiếu chưa kết thúc, khảo sát 14/12/2026. Hệ thống chưa xuất được giờ xử lý trung bình theo bước nên mục này đo theo số phiếu đang chờ và quá hạn.</p>
+</div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<style>
+.hb{display:grid;gap:6px}.hb div{display:grid;grid-template-columns:90px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13.5px}
+.hb em{font-style:normal;height:14px;border-radius:5px;background:var(--brand)}.hb span{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.grpc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin-bottom:12px}
+.grpc div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:12px 14px}
+.grpc small{font-size:12px;font-weight:700;color:var(--muted)}.grpc b{display:block;font-size:24px;font-weight:800}.grpc span{font-size:13px;color:var(--muted)}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.flt button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;min-height:36px;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.uscroll{max-height:620px;overflow:auto}
+.uscroll th{position:sticky;top:0;z-index:1}
+td small{display:block;color:var(--muted);font-size:12px}
+.mini{display:inline-block;width:70px;height:6px;border-radius:6px;background:var(--soft);vertical-align:middle;margin-left:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--brand)}
+#mx{width:100%;height:440px;display:block}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:5px 9px;border-radius:7px;display:none;z-index:50}
+</style>
+<section id="p2" data-p="2" hidden>
+<div class="sec"><small>2 · Mức độ sử dụng</small><h2><i>2</i>Mức độ sử dụng theo ứng dụng và theo nhân sự</h2></div>
+<h3 style="font-size:18px;margin:0 0 8px">2.1 Theo ứng dụng</h3>
+<div class="call"><b>Phạm vi số liệu:</b> dữ liệu truy cập theo từng người, từng app, từng ngày xuất từ Power BI Activeness (system 11851), đủ dữ liệu đến 12/12/2026. Mục này dùng 30 ngày gần nhất (13/11 – 12/12), không tính tài khoản Base Support.</div>
+<div class="kpis">
+<div><b>235</b><span>Người có truy cập / 722 tài khoản (33%)</span></div>
+<div><b>119</b><span>Người dùng trung bình mỗi ngày</span></div>
+<div><b>16,3K</b><span>Tổng lượt truy cập, ~69 lượt/người</span></div>
+<div><b>4 app</b><span>Trung vị mỗi người; trung vị 17 ngày truy cập</span></div>
+</div>
+<div class="grid2">
+<div class="card box"><h3>Lượt truy cập theo ứng dụng</h3><div class="hb" id="hbL"></div></div>
+<div class="card box"><h3>Số người dùng trung bình mỗi ngày</h3><div class="hb" id="hbU"></div></div>
+</div>
+<div class="card box"><h3>Xu hướng: người dùng trung bình mỗi ngày làm việc, theo tuần</h3><div id="trend"></div>
+<p class="src">Tuần ISO 36 (bắt đầu 01/09) đến tuần 50 (07 – 11/12). Chỉ tính thứ 2 – thứ 6.</p></div>
+<ul class="note">
+<li>Checkin, Office và Service có nhiều người dùng mỗi ngày nhất (59, 41 và 39 người). Sign, XSpace, Wework và Meeting có 14 – 22 người/ngày.</li>
+<li>Số người dùng mỗi ngày làm việc lên đỉnh 168 ở tuần 44 (26 – 30/10), sau đó giảm còn 118 – 142 người ở các tuần 48 – 50.</li>
+<li>HRM, Booking, Payroll, Process, Table, VSS, PIT, Asset, Square, AI, Drive Pro, Onboard mỗi app dưới 2 người/ngày.</li>
+</ul>
+
+<h3 style="font-size:18px;margin:28px 0 8px">2.2 Theo nhân sự · 235 người có truy cập</h3>
+<div class="grpc" id="grpc"></div>
+<div class="flt" id="flt"></div>
+<div class="tb uscroll"><table class="stack" id="tU"><thead><tr><th>Nhân sự</th><th>Nhóm</th><th class="n">Lượt truy cập ▾</th><th class="n">Lượt/ngày</th><th class="n">Số app</th><th class="n">Ngày truy cập</th></tr></thead><tbody></tbody></table></div>
+<p class="src">Phân nhóm (30 ngày): Nòng cốt vào ≥15 ngày, ≥8 app và ≥4 lượt/ngày · Đều đặn vào ≥15 ngày và ≥5 app · Dùng hẹp vào ≥15 ngày nhưng dưới 5 app · Truy cập thấp dưới 15 ngày. Khoảng 490 tài khoản còn lại không truy cập trong kỳ, phần lớn là nhân sự công trường.</p>
+
+<h3 style="font-size:18px;margin:28px 0 8px">2.3 Ma trận thói quen người dùng</h3>
+<p class="lead">Mỗi chấm là một nhân sự. Trục ngang: số ngày truy cập trong 30 ngày. Trục dọc: số ứng dụng sử dụng. Kích thước chấm theo tổng lượt truy cập. Ngưỡng: 15 ngày truy cập và 5 ứng dụng.</p>
+<div class="grpc" id="quad"></div>
+<div class="card" style="padding:12px"><svg id="mx" role="img" aria-label="Ma trận số ngày truy cập và số ứng dụng của từng nhân sự"></svg>
+<div class="legend" id="mxl"></div></div>
+<ul class="note">
+<li>89/235 người (38%) đã có thói quen số hoá: vào đều và dùng từ 5 app trở lên, tạo 75% lượt truy cập.</li>
+<li>91 người chưa hình thành thói quen (vào dưới 15 ngày, dưới 5 app), trong đó 63 người vào dưới 5 ngày. Ngoài ra khoảng 490 tài khoản không truy cập trong kỳ, phần lớn là nhân sự công trường.</li>
+</ul>
+<p class="src">Nguồn: Power BI › Chi tiết thông tin truy cập của User (system 11851, type pure, status activate), 13/11 – 12/12/2026; số tài khoản 722 theo "Current User" ngày 12/12/2026.</p>
+<div class="tip" id="tip"></div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<style>
+.concl{padding:16px 18px;margin-top:14px}.concl h3{font-size:17px;margin-bottom:6px}
+</style>
+<section id="p3" data-p="3" hidden>
+<div class="sec"><small>3 · Đánh giá</small><h2><i>3</i>Đánh giá tổng quan</h2></div>
+<div class="tb scroll"><table class="stack"><thead><tr><th>Chỉ số</th><th>Mức</th><th>Căn cứ</th></tr></thead><tbody>
+<tr><td><b>1 · Độ phủ người dùng</b></td><td><span class="pill ok">Ổn định</span></td><td>Khối văn phòng đã dùng hằng ngày: 89 người vào đều, dùng ≥5 app, tạo 75% lượt truy cập; TB 119 người/ngày. 235/722 tài khoản truy cập trong 30 ngày, trong đó 107 người vào dưới 15 ngày; nhân sự công trường chưa truy cập.</td></tr>
+<tr><td><b>2 · Khối lượng nghiệp vụ số hoá</b></td><td><span class="pill ok">Ổn định</span></td><td>Service 39/48 quy trình có dữ liệu (1.905 phiếu); Wework 34/39 không gian có việc (1.748 việc); Sign 5.881 văn bản. Công, đơn từ chạy đều ở khối văn phòng. Lương đã sử dụng, cần chuẩn hoá (8/25 bảng duyệt, chưa có T10 – T12); Meeting có 79 cuộc họp nội bộ (29 giao ban); Asset chưa dùng; 9 quy trình Service chưa có phiếu.</td></tr>
+<tr><td><b>3 · Tuân thủ thời hạn</b></td><td><span class="pill bad">Cần cải thiện</span></td><td>340 phiếu Service đang quá hạn, 266 phiếu tập trung ở 4 bước (TGĐ phê duyệt, lập UNC, chờ hoàn ứng, KT dự án hạch toán). Wework 18% việc đang làm quá hạn, 48% việc không đặt thời hạn.</td></tr>
+</tbody></table></div>
+<div class="card concl"><h3>Kết luận</h3>
+<ul class="note">
+<li>Khối văn phòng Sông Đà 5 đã vận hành ổn định trên Base: thanh toán, mua sắm, ủy quyền ký kết, công văn, trình ký, giao việc phòng ban, họp giao ban, chấm công và đơn từ đều phát sinh dữ liệu đều đặn.</li>
+<li>Phiếu quá hạn tập trung ở các bước phê duyệt và kế toán: 4 bước (TGĐ phê duyệt, lập UNC, chờ hoàn ứng, KT dự án hạch toán) đang giữ 266/340 phiếu quá hạn.</li>
+<li>Lương và hồ sơ nhân sự đã sử dụng, cần chuẩn hoá: Payroll có chu kỳ T6 – T9, chưa có T10 – T12; HRM có 883 hồ sơ, 12 hợp đồng. Nhân sự công trường có lịch dự án nhưng chưa chấm công trên Checkin.</li>
+</ul></div>
+</section>
+
+<footer style="border-top:1px solid var(--line);margin:40px 0 50px;padding-top:14px" class="src">Số liệu khảo sát trực tiếp trên các ứng dụng Base của Công ty Cổ phần Sông Đà 5 ngày 14/12/2026 và dữ liệu truy cập Power BI Activeness đến 12/12/2026. Một số con số làm tròn (ví dụ 16,3K). Báo cáo do team triển khai Base thực hiện.</footer>
+</main>
+
+<script>
+{
+const D={"apps":[["service",3496,38.9,108],["checkin",3250,59.0,106],["office",2651,40.8,136],["sign",2156,21.0,74],["xspace",1302,21.9,49],["wework",1087,17.6,97],["meeting",693,13.6,90],["schedule",572,9.9,64],["inside",376,8.2,131],["timeoff",273,5.0,50],["me",146,3.6,56],["hrm",112,1.9,15],["booking",76,1.6,19],["payroll",30,0.7,17],["process",8,0.2,6],["vss",8,0.3,6],["table",7,0.2,4],["pit",6,0.2,6],["asset",5,0.2,5],["square",4,0.1,3],["ai",4,0.1,3],["drivepro",2,0.1,2],["onboard",2,0.1,2]],"users":[["Lữ Thị Chính","chinhlt74","Nòng cốt",827,28.5,14,29],["Chu Bá Tiến","tiencb","Nòng cốt",531,19.7,10,27],["Nguyễn Mạnh Thắng","thangnm","Nòng cốt",394,13.6,9,29],["Nguyễn Vũ Trường","truongnv","Nòng cốt",371,12.4,9,30],["Nguyễn Thị Nhàn","Nhanpt","Nòng cốt",346,12.4,10,28],["Hoàng Văn Vinh","vinhhv","Nòng cốt",315,11.2,8,28],["Văn Đức Vũ","Vuvd","Dùng hẹp",307,12.3,4,25],["Phạm Thị Tuyết Nhung","nhungptt","Nòng cốt",263,10.1,8,26],["Lê Quang Thảo","thaolq","Đều đặn",260,9.6,6,27],["Nguyễn Văn Chung","chungnv","Đều đặn",241,9.3,7,26],["Nguyễn Trọng Thủy","thuynt","Đều đặn",238,8.2,6,29],["Trần Thị Phượng","phuongtt","Nòng cốt",236,9.4,9,25],["Nguyễn Văn Chính","chinhnv","Nòng cốt",222,7.4,13,30],["Nguyễn Huy Khánh","huykhanhsd5","Đều đặn",222,8.5,5,26],["Bùi Minh Hợp","hopbm77","Nòng cốt",216,8.0,11,27],["Phạm Văn Đức","ducpv","Nòng cốt",213,9.3,11,23],["Bùi Quốc Tuấn","tuanbq","Đều đặn",201,7.4,6,27],["Nguyễn Thị Luyên","LuyenNT","Nòng cốt",198,7.1,11,28],["Nguyễn Thị Nga","NgaNT","Nòng cốt",186,7.2,10,26],["Nông Hồng Hạnh","hanhnh","Đều đặn",180,6.7,5,27],["Bùi Thị Kim Xuyên","xuyenbtk","Nòng cốt",178,7.7,9,23],["Vũ Thế Anh","AnhVT","Đều đặn",174,6.2,7,28],["Nguyễn Minh Cương","cuongnm","Dùng hẹp",171,6.1,4,28],["Phan Ngọc Mạnh","manhpn","Đều đặn",164,6.3,7,26],["Nguyễn Xuân Công","Congnx","Đều đặn",158,6.3,5,25],["Trần Hoàng Thành An","Antht27","Dùng hẹp",158,6.1,4,26],["Vũ Đình Tú","Tuvd","Nòng cốt",154,6.2,8,25],["Phạm Văn Tuynh","tuynhpv","Đều đặn",150,6.0,5,25],["Đặng Thị Lý","Lydt","Đều đặn",149,6.2,6,24],["Phạm Văn Vịnh","vinhpv","Đều đặn",147,7.0,6,21],["Phạm Viết Khiết","Khietpv","Đều đặn",146,5.8,5,25],["Lê Quang Hiếu","hieulq","Đều đặn",143,5.7,7,25],["Nguyễn Văn Hải","Hainguyen95","Đều đặn",142,7.1,5,20],["Trần Văn Việt","viettn","Đều đặn",135,6.4,5,21],["Phạm Văn Tuấn","tuanpv","Đều đặn",134,7.1,7,19],["Tạ Xuân Cường","cuongtx","Truy cập thấp",131,13.1,6,10],["Trần Văn Tuấn","tuantranvan","Đều đặn",131,4.9,5,27],["Phạm Viết Quảng","quangpv","Đều đặn",131,5.5,7,24],["Nguyễn Viết Chất","chatnv","Đều đặn",129,5.2,7,25],["Nguyễn Văn Ngọc","NgocNV","Nòng cốt",128,5.6,9,23],["Phạm Văn Bẩy","baypv","Nòng cốt",127,4.4,9,29],["Trịnh Xuân Mạnh","manhtx","Nòng cốt",126,5.5,8,23],["Đoàn Văn Bôn","bondv","Đều đặn",115,4.0,7,29],["Trần Quang Thái","Thaitq94","Đều đặn",114,3.8,9,30],["Lê Đức Hậu","hauld","Đều đặn",113,5.4,5,21],["Trần Quang Quyết","QuyetTQ","Đều đặn",111,5.0,6,22],["Lê Thanh Sơn","sonlt71","Nòng cốt",111,4.8,10,23],["Nguyễn Mạnh Toàn","toannm","Nòng cốt",111,4.3,9,26],["Nguyễn Văn Thông","thongnv","Dùng hẹp",107,4.5,4,24],["Đỗ Quang Cường","cuongdq","Đều đặn",106,4.4,7,24],["Phạm Công Tuấn","tuanpc","Dùng hẹp",102,4.2,4,24],["Trịnh Đình Quân","Quantd","Nòng cốt",99,4.0,10,25],["Mai Gia Thành","thanhmg","Nòng cốt",99,4.7,9,21],["Đặng Tiến Dũng","dungdt","Đều đặn",98,5.4,7,18],["Nguyễn Đình Tứ","TuND","Dùng hẹp",98,4.9,4,20],["Đinh Anh Duy","Duyda04","Truy cập thấp",95,6.8,4,14],["Thân Thị Ngọc Yến","ngocyen","Đều đặn",94,4.1,6,23],["Trần Văn Sùng","sungtv","Đều đặn",94,4.7,7,20],["Nguyễn Lăng Khiếu","khieunl","Dùng hẹp",90,4.3,4,21],["Nguyễn Văn Toán","toannv","Đều đặn",88,3.7,5,24],["Vũ Thu Huyền","huyenvt","Đều đặn",86,3.6,5,24],["Hoàng Thị Giang","gianght","Đều đặn",85,3.4,7,25],["Hoàng Thị Xuân","xuanht","Đều đặn",84,3.7,6,23],["Nguyễn Văn Cường","cuongnv","Đều đặn",84,4.0,5,21],["Nguyễn Đức Huy","huynd","Đều đặn",82,4.8,7,17],["Phan Văn Thiện","thienpv","Dùng hẹp",80,3.8,3,21],["Trương Văn Thắng","Thangtv85","Dùng hẹp",78,3.2,4,24],["Lê Quý Danh","DanhLe","Đều đặn",76,3.8,8,20],["Tạ Văn Nghĩa","nghiatv","Đều đặn",75,3.0,8,25],["Trần Văn Minh","MinhTV","Đều đặn",75,2.8,7,27],["Trần Thị Bích Sen","Sentb","Đều đặn",74,3.1,5,24],["Nguyễn Việt Hùng","hungnv","Đều đặn",74,3.7,10,20],["Đào Thị Mơ","MoDT","Đều đặn",72,2.9,8,25],["Trần Văn Tuân","tuantv","Đều đặn",72,2.8,8,26],["Nguyễn Văn Hạnh","hanhnguyen","Đều đặn",72,2.9,5,25],["Trần Quang Huy","huytq86","Đều đặn",69,3.3,6,21],["Hoàng Thị Đào","daoht","Dùng hẹp",68,2.7,3,25],["Lê Văn Biển","BienLV","Đều đặn",68,3.6,10,19],["Vũ Khắc Tiệm","tiemvk","Đều đặn",68,2.6,8,26],["Vũ Văn An","Anvv","Dùng hẹp",68,3.2,4,21],["Trần Văn Mến","Mentv","Dùng hẹp",67,2.2,2,30],["Phạm Đình Phúc","Phucpd96","Dùng hẹp",67,2.7,3,25],["Nguyễn Thanh Tùng","tungnt","Dùng hẹp",65,2.6,4,25],["Ngô Văn Trương","Truongnv80","Dùng hẹp",65,2.8,2,23],["Nguyễn Thị Hồng Vân","vannth","Đều đặn",64,2.9,6,22],["Bùi Bích Phương","phuongbui","Đều đặn",64,2.6,5,25],["Phùng Văn Thuật","Thuatpv","Dùng hẹp",64,2.1,2,30],["Đỗ Văn Hội","hoidv","Dùng hẹp",64,2.7,3,24],["Đỗ Hồng Quang","quangdh81","Đều đặn",62,3.3,7,19],["Đỗ Ngọc Đức","ducdn","Đều đặn",62,3.3,11,19],["Nguyễn Văn Huynh","huynhnv82","Truy cập thấp",62,15.5,2,4],["Trần Ngọc Lâm","Lamtn","Đều đặn",62,2.2,5,28],["Ngô Duy Tiến","tiennd","Đều đặn",62,2.7,5,23],["Mai Văn Xuyên","xuyenmv80","Dùng hẹp",61,3.4,3,18],["Bùi Sỹ Dôi","Doibs","Đều đặn",60,2.1,6,29],["Nguyễn Thị Thu Hoài","hoaithu","Dùng hẹp",59,2.3,3,26],["Nguyễn Hữu Hưng","hungnh","Đều đặn",59,3.9,7,15],["Nguyễn Thị Thu Hằng","hangntt","Đều đặn",58,2.5,6,23],["Nguyễn Văn Tú","tunv","Dùng hẹp",58,2.4,4,24],["Nguyễn Văn Thành","ThanhHES","Dùng hẹp",58,1.9,4,30],["Bùi Xuân Thành","Thanhbx","Dùng hẹp",58,2.2,3,26],["Lê Hồng Cường","cuonglh","Đều đặn",56,3.5,20,16],["Nguyễn Văn Thịnh","Thinhnv82","Dùng hẹp",55,1.8,1,30],["Trịnh Công Tiếm","Tiemtc","Dùng hẹp",55,1.8,1,30],["Lương Văn Phong","Phonglv","Truy cập thấp",53,4.8,8,11],["Nguyễn Văn Cần","Cannv","Dùng hẹp",53,2.9,4,18],["Nguyễn Vĩ Minh","MinhNV","Đều đặn",53,3.5,5,15],["Nguyễn Tùng Lâm","Lamnt","Dùng hẹp",52,2.3,3,23],["Lê Đức Toàn","Toanld94","Dùng hẹp",52,1.7,3,30],["Trần Thị Nguyệt","nguyettt","Dùng hẹp",51,2.0,4,25],["Ứng Vũ Thanh","thanhuv","Đều đặn",50,3.1,6,16],["Lê Viết Hùng","hungvl","Đều đặn",50,2.6,6,19],["Nguyễn Quang Minh","minhnq","Đều đặn",50,2.9,6,17],["Vũ Quang Huy","huyvq84","Dùng hẹp",49,2.6,3,19],["Bế Trung Đại","daiyt","Dùng hẹp",49,2.4,4,20],["Nguyễn Ngọc Thức","thucnn","Đều đặn",47,2.2,5,21],["Nguyễn Thị Cúc","CucNT","Dùng hẹp",46,1.5,3,30],["Phạm Thị Ánh Tuyết","tuyetpta","Dùng hẹp",45,2.0,3,23],["Đào Văn Lượng","luongdv","Truy cập thấp",45,3.8,5,12],["Phạm Thu Hiền","hienpt","Dùng hẹp",45,1.7,2,26],["Hà Kim Toàn","toankh","Đều đặn",45,2.8,7,16],["Lê Quang Huy","Huylq","Đều đặn",44,2.0,8,22],["Nguyễn Thị Huệ","huent","Đều đặn",43,2.5,5,17],["Bùi Ngọc Quỳnh","quynhbn","Truy cập thấp",43,3.1,6,14],["Lê Thị Tuyến","tuyenlt","Đều đặn",43,2.3,6,19],["Vũ Tuấn Dương","duongvt","Đều đặn",43,2.0,6,21],["Hồ Văn Hoàng","hoanghv","Đều đặn",43,2.5,5,17],["Nguyễn Cao Tuân","TUANNC","Dùng hẹp",42,1.6,2,27],["Đào Việt Cơ","codv","Truy cập thấp",42,10.5,3,4],["Đoàn Xuân Đức","ducdx","Truy cập thấp",36,3.6,6,10],["Trịnh Trọng Hùng","hungtt85","Truy cập thấp",35,2.9,5,12],["Đặng Ngọc Hạnh","Hanhdn05","Truy cập thấp",34,4.2,5,8],["Trần Văn Doanh","doanhtv","Truy cập thấp",33,4.1,6,8],["Nguyễn Văn Phan","phannv","Dùng hẹp",32,1.2,2,27],["Nguyễn Tùng Long","longnt","Truy cập thấp",31,2.2,6,14],["Hà Thị Ngọc Linh","linhhtn","Dùng hẹp",29,1.2,3,25],["Nguyễn Gia Phi","Phisd5","Đều đặn",28,1.9,8,15],["Hồ Quốc Kin","Kinhq","Truy cập thấp",28,2.0,4,14],["Phạm Đức Tuyên","tuyenpd","Truy cập thấp",26,1.9,4,14],["Phạm Hoàng Tuấn","tuanph","Truy cập thấp",25,2.5,3,10],["Nguyễn Văn Long","Longnv","Dùng hẹp",25,1.5,4,17],["Phạm Hữu Thiết","Thietph","Truy cập thấp",23,1.8,2,13],["Nguyễn Văn Nghiêm","nghiemnv","Truy cập thấp",23,3.8,4,6],["Lương Đình Dũng","dungld","Truy cập thấp",22,2.4,4,9],["Tạ Xuân Thông","Thongtx","Truy cập thấp",22,2.2,3,10],["Đồng Xuân Sang","sangdx","Truy cập thấp",22,2.8,5,8],["Nguyễn Thị Hồng Nhung","nhungnth","Dùng hẹp",20,1.2,2,17],["Lê Trọng Đạt","datlt","Truy cập thấp",20,2.2,4,9],["Vũ Văn Duấn","Duanvv76","Dùng hẹp",20,1.1,1,19],["Nguyễn Văn Hoàn","Hoannv","Truy cập thấp",20,1.7,4,12],["Trịnh Khắc Đoàn","doantk","Truy cập thấp",19,2.4,4,8],["Trần Hoàng Anh","Anhth04","Truy cập thấp",18,2.0,4,9],["Phạm Văn Quyết","Quyetpv","Truy cập thấp",18,3.0,2,6],["Nguyễn Đình Hưng","hungnd","Truy cập thấp",18,2.6,2,7],["Phan Tấn Lập","Lappt","Truy cập thấp",17,1.5,4,11],["Nguyễn Văn Chương","chuongnv","Truy cập thấp",17,2.4,3,7],["Hà Ngọc Thương","thuonghn","Truy cập thấp",17,2.1,3,8],["Nguyễn Ngọc Đông","dongnn","Truy cập thấp",15,5.0,4,3],["Lâm Du Duy","duyld","Truy cập thấp",14,2.0,2,7],["Hoàng Chính Hữu","Huuhc","Truy cập thấp",14,1.8,5,8],["Ngô Thành Đạt","datnt","Truy cập thấp",14,1.1,1,13],["Phạm Ngọc Từ","tupn","Truy cập thấp",14,1.2,3,12],["Hà Xuân Trường","truonghx86","Truy cập thấp",14,1.3,2,11],["Cao Việt Hà","hacv","Truy cập thấp",14,1.6,6,9],["Nguyễn Đức Hoàng","HoangND","Truy cập thấp",13,1.6,1,8],["Nguyễn Thị Lan Hương","HUONGNTL","Truy cập thấp",13,1.6,5,8],["Nguyễn Mạnh Dũng","Dungnm","Truy cập thấp",12,1.5,3,8],["Đinh Bá Huân","Huandb","Truy cập thấp",12,6.0,4,2],["Đỗ Thành Đồng","dongdt","Truy cập thấp",12,1.2,1,10],["Nguyễn Hữu Phi","Phinh","Truy cập thấp",11,5.5,4,2],["Hoàng Minh Quân","Quanhm03","Truy cập thấp",11,1.4,3,8],["Trần Văn Thái","thaitv","Truy cập thấp",11,1.4,3,8],["Nguyễn Văn Thạch","Thachnv","Truy cập thấp",11,3.7,4,3],["Nguyễn Xuân Cương","cuongnx","Truy cập thấp",10,2.0,2,5],["Nguyễn Công Minh","MinhNC","Truy cập thấp",10,2.5,2,4],["Nguyễn Bá Long","longnb","Truy cập thấp",10,2.5,5,4],["Lê Duy Hải","haild","Truy cập thấp",9,1.1,2,8],["Đoàn Văn Nghinh","Nghinhdv","Truy cập thấp",9,3.0,3,3],["Nguyễn Văn Hải","HaiNV","Truy cập thấp",9,1.3,3,7],["Nguyễn Văn Cảnh","Canhnv","Truy cập thấp",8,4.0,4,2],["Đỗ Trung Thành","thanhdt","Truy cập thấp",8,1.3,1,6],["Nguyễn Văn Học","hocnv","Truy cập thấp",8,2.7,2,3],["Trần Văn Nam","namtv","Truy cập thấp",7,1.8,4,4],["Đinh Sỹ Quyền","quyends89","Truy cập thấp",7,2.3,2,3],["Nguyễn Xuân Thật","Thatnx","Truy cập thấp",7,2.3,5,3],["Trần Đức Hiệp","hieptd","Truy cập thấp",6,1.0,4,6],["Trần Văn Thắng","thangtv","Truy cập thấp",5,2.5,1,2],["Nguyễn Thành Khương","Khuongnt","Truy cập thấp",5,5.0,5,1],["Trần Thanh Nam","namtt83","Truy cập thấp",4,1.3,2,3],["Nguyễn Đăng Khanh","khanhnd","Truy cập thấp",4,1.0,1,4],["Lê Đức Thực","Thucld","Truy cập thấp",4,4.0,2,1],["Phạm Công Trưởng","Truongpc","Truy cập thấp",4,4.0,1,1],["Phạm Xuân Lâm","Lampx","Truy cập thấp",4,1.0,2,4],["Hiệp Văn Hưng","hunghv","Truy cập thấp",4,1.3,1,3],["Phạm Quốc Ưng","Ungpq","Truy cập thấp",3,3.0,3,1],["Phạm Xuân Long","Longpx","Truy cập thấp",3,1.0,3,3],["Nguyễn Văn Lợi","Loinv","Truy cập thấp",3,1.0,1,3],["Trần Quang Tuấn","tuantq89","Truy cập thấp",3,1.5,1,2],["Trương Thị Thường","thuongtt75","Truy cập thấp",3,3.0,1,1],["Trần Đại Nghĩa","nghiatd94","Truy cập thấp",3,1.0,1,3],["Nguyễn Văn Khiển","khiennv83","Truy cập thấp",3,1.5,1,2],["Nguyễn Văn Đình","dinhnv","Truy cập thấp",3,1.0,2,3],["Bùi Văn Hương","huongbv","Truy cập thấp",3,3.0,1,1],["Lê Văn Tú","tulv","Truy cập thấp",2,1.0,1,2],["Nguyễn Viết Hậu","haunv","Truy cập thấp",2,1.0,1,2],["Hoàng Văn Hưng","Hunghv78","Truy cập thấp",2,1.0,1,2],["Phạm Tiến Đạt","datpt","Truy cập thấp",2,1.0,1,2],["Nguyễn Xuân Khoát","Khoatnx","Truy cập thấp",2,1.0,1,2],["Lang Văn Giang","Gianglv","Truy cập thấp",2,1.0,1,2],["Trần Xuân Lập","Laptx","Truy cập thấp",2,1.0,1,2],["Nguyễn Hùng Cường","Cuongnh01","Truy cập thấp",2,2.0,1,1],["Nguyễn Văn Nhật","Nhatnv1979","Truy cập thấp",2,1.0,2,2],["Phạm Văn Căn","Canpv","Truy cập thấp",1,1.0,1,1],["Bùi Xuân Toàn","Toanbx","Truy cập thấp",1,1.0,1,1],["Nguyễn Huy Từ","Tunnh","Truy cập thấp",1,1.0,1,1],["Trần Viết Tuấn","Tuantv87","Truy cập thấp",1,1.0,1,1],["Đoàn Thanh Phú","Phudt01","Truy cập thấp",1,1.0,1,1],["Nguyễn Bá Thản","Thannb","Truy cập thấp",1,1.0,1,1],["Hà Huy Thảo","Thaohh","Truy cập thấp",1,1.0,1,1],["Nguyễn Duy Chinh","chinhnd","Truy cập thấp",1,1.0,1,1],["Nguyễn Văn Trường","Truongnv00","Truy cập thấp",1,1.0,1,1],["Dương Hữu Liêm","liemdh","Truy cập thấp",1,1.0,1,1],["Nguyễn Văn Hùng","hungnv95","Truy cập thấp",1,1.0,1,1],["Phạm Văn Hưng","hungpv","Truy cập thấp",1,1.0,1,1],["Nông Thị Dung","dungnt88","Truy cập thấp",1,1.0,1,1],["Cao Văn Hoàng","hoangcv","Truy cập thấp",1,1.0,1,1],["Nguyễn Lê Hòa","hoanl","Truy cập thấp",1,1.0,1,1],["Ngụy Văn Giáp","giapnv","Truy cập thấp",1,1.0,1,1],["Nguyễn Đức Kiên","kienND","Truy cập thấp",1,1.0,1,1],["Lương Văn Hưng","hunglv","Truy cập thấp",1,1.0,1,1],["Nông Thị Thanh","thanhnt","Truy cập thấp",1,1.0,1,1],["Bùi Đức Quân","quanbd76","Truy cập thấp",1,1.0,1,1],["Huỳnh Ngọc Thạnh","thanhnh","Truy cập thấp",1,1.0,1,1],["Nguyễn Duy Thắng","thangnd","Truy cập thấp",1,1.0,1,1],["Phạm Văn Sơn","sonpv70","Truy cập thấp",1,1.0,1,1]],"svc":[["Tài chính - Kế toán","1.1. (Công ty) QT thanh toán Nhà thầu phụ, đơn vị cung cấp",338,38,174,126],["Tài chính - Kế toán","1.2. (Dự án - Công ty) QT thanh toán Nhà thầu phụ, đơn vị cung cấp",304,0,195,109],["Hành chính nhân sự","2. QT xử lý công văn đến",232,225,5,2],["Cung ứng & Thiết bị","1. (Công ty) - QT mua sắm",111,0,111,0],["Kinh tế - Kế hoạch","6. QT phiếu giá",107,71,30,6],["Tài chính - Kế toán","1.3. (Dự án) QT thanh toán Nhà thầu phụ, đơn vị cung cấp",101,65,14,22],["Cung ứng & Thiết bị","2. (Dự án) QT mua sắm",93,7,86,0],["Kinh tế - Kế hoạch","3. QT Ủy quyền ký kết HĐ mua sắm vật tư, công cụ, dịch vụ",80,0,79,1],["Tài chính - Kế toán","2.2. (Dự án) QT thanh toán nội bộ",79,12,61,6],["Cung ứng & Thiết bị","6.1 QT điều động XMTB",71,18,53,0],["Tài chính - Kế toán","3.2. (Dự án) QT tạm ứng nội bộ",47,0,17,30],["Kinh tế - Kế hoạch","2. QT Ủy quyền ký kết HĐ thầu phụ",46,0,46,0],["Cung ứng & Thiết bị","6.2 QT điều động vật tư, CCDC, Phụ tùng",37,10,20,7],["Hành chính nhân sự","1. QT xử lý văn bản đi/nội bộ",30,27,2,1],["Tài chính - Kế toán","4.2. (Dự án) QT hoàn ứng nội bộ",26,0,25,1],["Tài chính - Kế toán","2.1. (Công ty) QT thanh toán nội bộ",22,1,21,0],["BIM","QT QLCL nội bộ BIM - [Thử nghiệm]",18,0,0,18],["Cung ứng & Thiết bị","3.2 (Dự án) QT Thuê XMTB",15,0,12,3],["Hành chính nhân sự","3.1. QT đề xuất công tác Nhân sự",15,2,13,0],["Kinh tế - Kế hoạch","4. QT Ủy quyền ký kết HĐ thuê XMTB",15,1,11,3],["Hành chính nhân sự","4. QT mua sắm/sửa chữa (HC-VP)",14,0,14,0],["Tài chính - Kế toán","5.1 (Dự án - Công ty) QT xuất hóa đơn báo nợ NTP, đơn vị cung cấp",10,2,8,0],["Hành chính nhân sự","3.2. QT Chế độ - Phúc lợi (NLĐ)",10,1,9,0],["Cung ứng & Thiết bị","4. Quy trình phê duyệt nhu cầu XMTB",9,0,9,0],["Dự án & Đấu thầu","1. QT Đánh giá tính khả thi của Gói thầu/Dự án",8,0,7,1],["Cung ứng & Thiết bị","3.1 (Công ty) QT Thuê XMTB",8,0,8,0],["(đã ẩn/xoá)","service 96598",7,0,7,0],["Kinh tế - Kế hoạch","QT Đánh giá phân loại",6,2,2,2],["Tài chính - Kế toán","5.2 (Dự án ký) QT xuất hóa đơn báo nợ NTP, đơn vị cung cấp",6,5,1,0],["Dự án & Đấu thầu","3. QT Quản lý nhà thầu phụ",5,2,3,0],["(đã ẩn/xoá)","service 96654",5,1,4,0],["Hành chính nhân sự","3.4. QT đề xuất Nghỉ dưỡng sức/Khám SKĐK với NLĐ (Dự án)",5,0,5,0],["Hành chính nhân sự","3.7. QT xử lý vi phạm Nội quy lao động",5,0,5,0],["Hành chính nhân sự","3.3. QT công tác Thi đua Khen thưởng",4,0,4,0],["Hành chính nhân sự","3.6. QT đề xuất nâng bậc lương (BHXH)",4,0,4,0],["Hành chính nhân sự","3.5. QT đề xuất Nghỉ dưỡng sức/Khám SKĐK với NLĐ (CQCT)",4,0,4,0],["Dự án & Đấu thầu","2. QT Lập hồ sơ dự thầu",3,0,3,0],["Cung ứng & Thiết bị","9(test dự án) Yêu cầu vật tư hiện trường",2,1,1,0],["Kinh tế - Kế hoạch","1. Quy trình lựa chọn nhà thầu phụ",1,0,1,0],["Kinh tế - Kế hoạch","5. Quy trình đầu thu",1,0,0,1],["Tài chính - Kế toán","3.1. (Công ty) QT tạm ứng nội bộ",1,0,0,1]],"ww":[["Phòng ban","Phòng HCNS (Công ty - Dự án)",529,433,30,0,66],["Phòng ban","Phòng CƯ&TB",320,140,15,2,163],["Dự án","Dự án triển khai Base x Sông Đà 5 (2026)",112,55,31,6,20],["Phòng ban","Phòng BIM",51,34,17,0,0],["Phòng ban","Phòng Tài chính Kế toán",48,21,24,3,0],["Dự án","BĐHDA Thủy điện NamPhak - Lào",47,40,5,0,2],["Phòng ban","Phòng Kinh tế - Kế hoạch",45,12,12,21,0],["Phòng ban","Công tác Đảng",42,42,0,0,0],["Dự án","Ban thi công DA Nhà máy giấy bao bì CNC Thái Bình",41,41,0,0,0],["Phòng ban","Phòng Quản lý Kỹ thuật",33,18,14,1,0],["Dự án","Dự án Đường sắt Bến Thành - Cần Giờ",31,11,10,1,9],["Dự án","BĐH Dự án Bảo Lạc A - Thượng Hà",27,17,2,4,4],["Dự án","Ban Điều hành DA tòa nhà HH2 Nghệ An",22,18,3,0,1],["Cá nhân","Công việc của Tiến",21,8,4,0,9],["Dự án","Ban thi công DA Cầu Đường sắt Bến Thành - Cần Giờ",21,21,0,0,0],["Cá nhân","Công việc của Tuấn",20,4,1,0,15],["Dự án","Ban Điều hành DA thủy điện Trị An mở rộng",20,20,0,0,0],["Phòng ban","Phòng Dự án & Đấu thầu",19,18,0,0,1],["Dự án","Ban Thi công DA Nhà máy giấy Ninh Bình",19,18,1,0,0],["Phòng ban","Ban An toàn & Môi trường",18,14,4,0,0],["Cá nhân","Công việc của Huyền",18,17,0,0,1],["Cá nhân","Công việc của Sang",18,0,0,0,18],["Cá nhân","Công việc của Doanh",18,0,0,18,0],["Dự án","Dự án Thép Hoà Phát",18,5,7,4,2],["Cá nhân","Công việc của Phong",18,13,5,0,0],["Dự án","Dự án NMG Ninh Bình",17,3,4,0,10],["Dự án","BĐH DA nhà máy thép Hòa Phát - Quảng Ngãi",15,15,0,0,0],["Dự án","BĐH TCXD DA nhà ga hàng hóa - CHK QT Cát Bi",14,13,1,0,0],["Phòng ban","Công Đoàn",14,14,0,0,0],["Dự án","Dự án HH2 - Đông Vĩnh",12,10,1,0,1],["Dự án","Ban Thi công Gói thầu XL02 - Nút giao Ninh Hiệp",12,12,0,0,0],["Dự án","Dự án NMG Thái Bình",11,5,6,0,0],["Dự án","Dự án H08",11,6,4,1,0],["Cá nhân","Công việc của Support",11,4,0,4,3],["Cá nhân","Công việc của Chính",7,7,0,0,0],["Dự án","Dự án Thủy điện Xekaman 4",6,3,1,2,0],["Cá nhân","Công việc của Khánh",4,0,0,4,0],["Dự án","Dự án Nút Giao Ninh Hiệp",4,0,1,2,1],["Cá nhân","Công việc của Giang",3,3,0,0,0],["Cá nhân","Công việc của Thành",3,3,0,0,0],["Cá nhân","Công việc của Đức",3,0,0,0,3],["Dự án","Dự án Thủy điện Nam Theun 1",3,1,2,0,0],["Cá nhân","Công việc của Huệ",3,1,0,0,2],["Cá nhân","Công việc của Hiếu",2,1,0,0,1],["Cá nhân","Công việc của Thảo",2,0,2,0,0],["Dự án","Dự án Thuỷ điện Nam Phak",2,0,2,0,0],["Dự án","Dự án Thuỷ điện Trị An Mở Rộng",1,0,0,0,1],["Dự án","BĐH thi công công trình Điện và Hạ tầng",1,0,1,0,0],["Cá nhân","Công việc của Tuấn (2)",1,1,0,0,0],["Cá nhân","Công việc của Đồng",1,0,1,0,0],["Cá nhân","Công việc của Chính (2)",1,1,0,0,0],["Cá nhân","Công việc của Quyết",1,0,0,1,0],["Cá nhân","Công việc của Hiên",1,1,0,0,0],["Dự án","Dự án Thuỷ điện Nam E-Moun",1,1,0,0,0],["Cá nhân","Công việc của Nhung",1,0,0,0,1]],"trend":{"36":62,"37":98,"38":107,"39":128,"40":144,"41":148,"42":144,"43":156,"44":168,"45":148,"46":143,"47":139,"48":118,"49":142,"50":126}};
+const f=n=>n.toLocaleString('vi-VN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=(c,t)=>`<span class="pill ${c}">${t}</span>`;
+const bar=(w,c)=>`<div class="bar"><span style="width:${w}%;background:${c}"></span></div>`;
+
+/* 1.1 summary */
+const SUM=[['Bộ Work'],
+['Service','48 quy trình, 13 nhóm','1.905 phiếu',39/48*100,'39/48','Vận hành hằng ngày ở thanh toán, mua sắm, ủy quyền ký kết và công văn đến; 340 phiếu quá hạn. 9 quy trình (BIM, tiến độ, đầu tư) chưa có phiếu.',P('ok','Khai thác ổn định')],
+['Wework','39 dự án & phòng ban (+21 không gian cá nhân)','1.748 công việc',34/39*100,'34/39','Dùng rộng ở HCNS, CƯ&TB và 24 dự án. 48% việc không có thời hạn; giao ban chưa lên hệ thống.',P('ok','Ổn định')],
+['Bộ HRM'],
+['Công<small>Checkin · Timeoff · Schedule</small>','~18 lịch làm việc, 11 loại đơn, ~12 ca mẫu','65 người có công T11, 91 đơn nghỉ, 332 bổ sung công',30,'Khối VP','Chạy đều ở khối văn phòng: chấm công, đơn nghỉ, phân ca, bổ sung công, làm thêm. ~800 nhân sự công trường có lịch dự án nhưng chưa chấm công.',P('ok','Khai thác ổn định')],
+['Lương<small>Payroll</small>','13 mẫu bảng lương','25 bảng lương (T6 – T9)',32,'8/25','Đang chạy thử cho KT-KH; nhiều bảng "test", chưa có chu kỳ T10 – T12.',P('wa','Đã sử dụng, cần chuẩn hoá')],
+['Hồ sơ<small>HRM</small>','Hồ sơ nhân sự, hợp đồng','883 hồ sơ, 12 hợp đồng',1.4,'12/883','Hồ sơ đầy đủ, nhưng hợp đồng gần như chưa nhập.',P('wa','Đã sử dụng, cần chuẩn hoá')],
+['Bộ Văn bản & Thông tin'],
+['Sign','Ký trong quy trình Service','5.881 văn bản trình ký',100,'Đầy đủ','Gắn với các bước duyệt của Service, 41 người ký.',P('ok','Ổn định')],
+['Office','32 thư mục, 111 loại văn bản','221 văn bản (218 đến)',35,'Văn bản đến','Dùng làm kho công văn đến; văn bản đi, thông báo chưa ban hành trên Office.',P('ok','Khai thác ổn định')],
+['Booking','2 phòng họp, 1 xe công ty','79 lượt đặt',100,'3/3','Dùng đều từ tháng 10; 13 lượt đang chờ duyệt.',P('ok','Đang dùng')],
+['Meeting','Lịch họp, biên bản','123 cuộc họp (79 nội bộ SĐ5, 44 với Base)',100,'Đầy đủ','Giao ban tuần/tháng của Công ty họp đều trên Meeting từ 14/07 (29 cuộc, gần nhất 14/12); thêm họp chi bộ, phòng ban, dự án.',P('ok','Khai thác ổn định')],
+['Inside','7 kênh truyền thông','Thông báo định kỳ, 3 tương tác/7 ngày',40,'7/7','Kênh thông báo một chiều của Công đoàn, Đảng bộ, Công ty.',P('ok','Khai thác ổn định')],
+['Asset','Bản mới đã bàn giao 24/09','0 tài sản trên bản mới',0,'0','Dữ liệu chưa chuyển sang bản mới.',P('bad','Chưa sử dụng')]];
+document.querySelector('#tSum tbody').innerHTML=SUM.map(r=>r.length===1?`<tr class="grp"><td colspan="6">${r[0]}</td></tr>`:`<tr><td><b>${r[0].replace('<small>','</b><small>')}${r[0].includes('<small>')?'':'</b>'}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><div style="display:flex;gap:8px;align-items:center">${bar(Math.max(r[3],2),'var(--brand)')}<b style="white-space:nowrap;font-size:13px">${r[4]}</b></div></td><td>${esc(r[5])}</td><td>${r[6]}</td></tr>`).join('');
+
+/* 1.2 service */
+const rate=r=>r[2]>=20?P('ok','Vận hành thường xuyên'):P('ok','Vận hành ổn định');
+const groups={};D.svc.forEach(r=>{(groups[r[0]]=groups[r[0]]||[]).push(r)});
+const zero={'BIM':['QT Quản lý thiết kế DA tổng thầu EPC','QT Quản lý thiết kế DA xây lắp','QT QLCL nội bộ BIM','1. Quy trình Trình duyệt Hồ sơ'],'Quản lý Kỹ thuật':['QT Quản lý tiến độ'],'Cung ứng & Thiết bị':['3. (Công ty) QT Đầu tư XMTB','5. QT Kế hoạch đầu tư'],'Kinh tế - Kế hoạch':['5.1. Quy trình phụ lục đầu thu'],'Tài chính - Kế toán':['4.1. (Công ty) QT hoàn ứng nội bộ']};
+Object.keys(zero).forEach(g=>{groups[g]=groups[g]||[];zero[g].forEach(n=>groups[g].push([g,n,0,0,0,0]))});
+const gOrder=Object.keys(groups).sort((a,b)=>(a.startsWith('(')?1:0)-(b.startsWith('(')?1:0)||groups[b].reduce((s,r)=>s+r[2],0)-groups[a].reduce((s,r)=>s+r[2],0));
+let tot=[0,0,0,0];
+document.querySelector('#tSvc tbody').innerHTML=gOrder.map(g=>`<tr class="grp"><td colspan="7">${esc(g.startsWith('(')?'Quy trình đã ẩn':g)}</td></tr>`+groups[g].sort((a,b)=>b[2]-a[2]).map(r=>{const[,n,c,k,o,q]=r;tot[0]+=c;tot[1]+=k;tot[2]+=o;tot[3]+=q;return `<tr><td>${esc(n)}</td><td class="n"><b>${f(c)}</b></td><td class="n">${f(k)}</td><td class="n">${f(o)}</td><td class="n" style="${q?'color:var(--danger-ink);font-weight:700':''}">${f(q)}</td><td>${c?`<div class="bar"><span style="width:${k/c*100}%;background:var(--core)"></span><span style="width:${o/c*100}%;background:var(--brand)"></span><span style="width:${q/c*100}%;background:var(--danger)"></span></div>`:'<small>0 phiếu</small>'}</td><td>${c?rate(r):P('bad','Chưa sử dụng')}</td></tr>`}).join('')).join('')+`<tr class="grp"><td>Tổng ${gOrder.reduce((s,g)=>s+groups[g].length,0)} quy trình</td><td class="n">${f(tot[0])}</td><td class="n">${f(tot[1])}</td><td class="n">${f(tot[2])}</td><td class="n">${f(tot[3])}</td><td colspan="2"></td></tr>`;
+const MON=[['T07',27],['T08',133],['T09',261],['T10',618],['T11',605],['T12 (đến 14/12)',261]];
+document.getElementById('mon').innerHTML='<div class="hb">'+MON.map(m=>`<div style="grid-template-columns:120px minmax(0,1fr) 56px"><b style="font-weight:500">${m[0]}</b><em style="width:${m[1]/618*100}%"></em><span>${f(m[1])}</span></div>`).join('')+'</div>';
+
+/* wework */
+const shared=D.ww.filter(r=>r[0]!=='Cá nhân').slice(0,14);
+document.querySelector('#tWw tbody').innerHTML=shared.map(r=>`<tr><td>${esc(r[1])}<small>${r[0]}</small></td><td class="n"><b>${f(r[2])}</b></td><td class="n">${f(r[4])}</td><td class="n" style="${r[5]?'color:var(--danger-ink);font-weight:700':''}">${f(r[5])}</td><td class="n">${f(r[6])}</td></tr>`).join('')+`<tr><td colspan="5"><small>Các dự án/phòng ban còn lại dưới 18 việc mỗi không gian</small></td></tr>`;
+const tt={};D.ww.forEach(r=>{const o=tt[r[0]]=tt[r[0]]||[0,0];o[0]++;o[1]+=r[2]});const TW=Object.values(tt).reduce((s,o)=>s+o[1],0);
+document.querySelector('#tWt tbody').innerHTML=['Phòng ban','Dự án','Cá nhân'].map(k=>`<tr><td>${k==='Cá nhân'?'Không gian cá nhân ("Công việc của…")':k}</td><td class="n">${tt[k][0]}</td><td class="n"><b>${f(tt[k][1])}</b></td><td class="n">${Math.round(tt[k][1]/TW*100)}%</td></tr>`).join('');
+
+/* 1.4 info */
+const AU=Object.fromEntries(D.apps.map(a=>[a[0],a]));
+const INFO=[['Sign','Trình ký văn bản trong quy trình','5.881 văn bản, 41 người ký','sign',P('ok','Ổn định')],['Office','Văn bản đến – đi, lưu trữ','218 văn bản đến, 3 nội bộ, 0 đi','office',P('ok','Dùng ổn định')],['Booking','Đặt phòng họp, xe công ty','79 lượt (48 phòng họp, 31 xe)','booking',P('ok','Đang dùng')],['Meeting','Lịch họp, nội dung, biên bản','123 cuộc họp: 79 nội bộ (29 giao ban), 44 với Base','meeting',P('ok','Dùng ổn định')],['Inside','Truyền thông nội bộ','7 kênh, 3 tương tác/7 ngày','inside',P('ok','Dùng ổn định')],['Asset','Quản lý tài sản','0 tài sản trên bản mới','asset',P('bad','Chưa dùng')]];
+document.getElementById('tInfo').innerHTML=INFO.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${AU[r[3]]?String(AU[r[3]][2]).replace('.',','):'—'}</td><td>${r[4]}</td></tr>`).join('');
+
+/* 1.5 approvals */
+const AP=[['Kế toán trưởng phê duyệt',196,8],['TGĐ phê duyệt',129,113],['Kế toán ngân hàng lập UNC',106,105],['KT Ngân hàng lập UNC (QT 1.1)',66,0],['KT hạch toán',45,0],['KT Ngân hàng hạch toán',43,0],['Đàm phán và ký kết hợp đồng',40,0],['AI kiểm tra hồ sơ',38,0],['Bên nhận kiểm tra & xác nhận',36,0],['Bên giao thực hiện lệnh',35,7],['Lập đề xuất duyệt giá',31,0],['Chờ hoàn ứng',29,27],['TGĐ phê duyệt tờ trình',29,0],['KT dự án hạch toán',25,21]];
+document.querySelector('#tAp tbody').innerHTML=AP.map(r=>{const p=Math.round(r[2]/r[1]*100);return `<tr><td><b>${r[0]}</b></td><td class="n">${f(r[1])}</td><td class="n" style="${r[2]?'color:var(--danger-ink);font-weight:700':''}">${f(r[2])}</td><td><div style="display:flex;gap:8px;align-items:center">${bar(Math.max(p,1),p>=50?'var(--danger)':p>=10?'var(--po)':'var(--core)')}<b style="font-size:13px">${p}%</b></div></td></tr>`}).join('');
+
+/* tab 2 */
+const hb=(el,arr,i,mx,fmt)=>{document.getElementById(el).innerHTML=arr.map(a=>`<div><b style="font-weight:500">${a[0]}</b><em style="width:${Math.max(a[i]/mx*100,.6)}%"></em><span>${fmt(a[i])}</span></div>`).join('')};
+const L=[...D.apps].sort((a,b)=>b[1]-a[1]);hb('hbL',L,1,L[0][1],v=>v>=1000?(v/1000).toFixed(1).replace('.',',')+'K':f(v));
+const U=[...D.apps].filter(a=>a[2]>=.2).sort((a,b)=>b[2]-a[2]);hb('hbU',U,2,U[0][2],v=>String(v).replace('.',','));
+const TR=Object.entries(D.trend);const tmx=Math.max(...TR.map(t=>t[1]));
+document.getElementById('trend').innerHTML='<div class="hb">'+TR.map(t=>`<div><b style="font-weight:500">Tuần ${t[0]}</b><em style="width:${t[1]/tmx*100}%;${t[1]===tmx?'background:var(--core)':''}"></em><span>${t[1]}</span></div>`).join('')+'</div>';
+
+const G=[['Nòng cốt','var(--core)','Dẫn dắt hoạt động quy trình'],['Đều đặn','var(--brand)','Vào đều, dùng nhiều app'],['Dùng hẹp','var(--po)','Vào đều nhưng dưới 5 app'],['Truy cập thấp','var(--danger)','Dưới 15 ngày trong kỳ']];
+const TL=D.users.reduce((s,u)=>s+u[3],0);
+document.getElementById('grpc').innerHTML=G.map(g=>{const us=D.users.filter(u=>u[2]===g[0]);return `<div style="--c:${g[1]}"><small>${g[0].toUpperCase()}</small><b>${us.length} người</b><span>${g[2]} · ${Math.round(us.reduce((s,u)=>s+u[3],0)/TL*100)}% lượt truy cập</span></div>`}).join('');
+const gc={'Nòng cốt':'ok','Đều đặn':'ne','Dùng hẹp':'wa','Truy cập thấp':'bad'};
+const mxL=D.users[0][3];
+let cur='Tất cả';
+const drawU=()=>{const rows=D.users.filter(u=>cur==='Tất cả'||u[2]===cur);document.querySelector('#tU tbody').innerHTML=rows.map(u=>`<tr><td><b>${esc(u[0])}</b><small>@${esc(u[1])}</small></td><td>${P(gc[u[2]],u[2])}</td><td class="n">${f(u[3])}<span class="mini"><i style="width:${u[3]/mxL*100}%"></i></span></td><td class="n">${String(u[4]).replace('.',',')}</td><td class="n">${u[5]}</td><td class="n">${u[6]}</td></tr>`).join('');
+document.querySelectorAll('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===cur))};
+document.getElementById('flt').innerHTML=['Tất cả',...G.map(g=>g[0])].map(g=>`<button type="button" data-g="${g}">${g} (${g==='Tất cả'?D.users.length:D.users.filter(u=>u[2]===g).length})</button>`).join('');
+document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.g;drawU()}});
+drawU();
+
+const Q=[['Thói quen số hoá','var(--core)','Vào đều, dùng rộng',u=>u[6]>=15&&u[5]>=5],['Đều đặn, dùng hẹp','var(--brand)','Vào đều, ít app',u=>u[6]>=15&&u[5]<5],['Dùng rộng, chưa đều','var(--po)','Nhiều app nhưng ít ngày',u=>u[6]<15&&u[5]>=5],['Chưa hình thành thói quen','var(--fd)','Ít ngày, ít app',u=>u[6]<15&&u[5]<5]];
+document.getElementById('quad').innerHTML=Q.map(q=>{const us=D.users.filter(q[3]);return `<div style="--c:${q[1]}"><small>${q[0].toUpperCase()}</small><b>${us.length} người</b><span>${q[2]} · ${Math.round(us.reduce((s,u)=>s+u[3],0)/TL*100)}% lượt</span></div>`}).join('');
+document.getElementById('mxl').innerHTML=Q.map(q=>`<span><i style="background:${q[1]}"></i>${q[0]}</span>`).join('')+'<span>Rê chuột hoặc chạm vào chấm để xem tên</span>';
+const svg=document.getElementById('mx'),tip=document.getElementById('tip');
+const drawM=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(W<200)return;const m={l:44,r:14,t:14,b:44};const iw=W-m.l-m.r,ih=H-m.t-m.b;const amax=Math.max(...D.users.map(u=>u[5]))+1;
+const x=v=>m.l+v/30*iw,y=v=>m.t+ih-v/amax*ih;let s='';
+s+=`<rect x="${x(15)}" y="${m.t}" width="${x(30)-x(15)}" height="${y(5)-m.t}" fill="var(--core-s)"/><rect x="${x(15)}" y="${y(5)}" width="${x(30)-x(15)}" height="${m.t+ih-y(5)}" fill="var(--brand-s)"/><rect x="${m.l}" y="${m.t}" width="${x(15)-m.l}" height="${y(5)-m.t}" fill="var(--po-s)"/><rect x="${m.l}" y="${y(5)}" width="${x(15)-m.l}" height="${m.t+ih-y(5)}" fill="var(--fd-s)"/>`;
+for(let d=0;d<=30;d+=5)s+=`<text x="${x(d)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--muted)">${d}</text>`;
+for(let a=0;a<=amax;a+=4)s+=`<text x="${m.l-8}" y="${y(a)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${a}</text>`;
+s+=`<line x1="${x(15)}" x2="${x(15)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${m.l+iw}" y1="${y(5)}" y2="${y(5)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+s+=`<text x="${m.l+iw/2}" y="${H-6}" text-anchor="middle" font-size="12.5" fill="var(--muted)">Số ngày truy cập trong 30 ngày →</text><text transform="translate(13,${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="var(--muted)">Số ứng dụng sử dụng →</text>`;
+const lab=(t,X,Y,a)=>`<text x="${X}" y="${Y}" text-anchor="${a}" font-size="13" font-weight="700" fill="var(--ink)" stroke="var(--panel)" stroke-width="4" paint-order="stroke">${t}</text>`;
+const jx=(v,i)=>{const j=v+(seed(i)-.5)*.7;return v>=15?Math.max(j,15.15):Math.min(j,14.85)},jy=(v,i)=>{const j=v+(seed(i+99)-.5)*.6;return v>=5?Math.max(j,5.1):Math.min(j,4.9)};
+const seed=i=>((Math.sin(i*12.9898)*43758.5453)%1+1)%1;
+s+=D.users.map((u,i)=>{const q=Q.find(q=>q[3](u));const r=3+Math.sqrt(u[3])/Math.sqrt(mxL)*13;return `<circle data-i="${i}" cx="${x(jx(u[6],i))}" cy="${y(jy(u[5],i))}" r="${r}" fill="${q[1]}" fill-opacity=".7" stroke="var(--panel)" stroke-width="1.2"/>`}).join('');
+s+=lab('Thói quen số hoá · 89',x(30)-8,m.t+18,'end')+lab('Dùng rộng, chưa đều · 16',m.l+8,m.t+18,'start')+lab('Chưa hình thành · 91',m.l+8,y(5)+18,'start')+lab('Đều đặn, dùng hẹp · 39',x(30)-8,y(5)+18,'end');
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s};
+const ro=new ResizeObserver(()=>drawM());ro.observe(svg);
+const showTip=(e)=>{const c=e.target.closest('circle');if(!c){tip.style.display='none';return}const u=D.users[+c.dataset.i];tip.textContent=`${u[0]} · ${u[6]} ngày · ${u[5]} app · ${f(u[3])} lượt`;tip.style.display='block';const pt=e.touches?e.touches[0]:e;tip.style.left=Math.min(pt.clientX+12,innerWidth-260)+'px';tip.style.top=(pt.clientY+12)+'px'};
+svg.addEventListener('mousemove',showTip);svg.addEventListener('click',showTip);svg.addEventListener('mouseleave',()=>tip.style.display='none');
+
+/* tabs */
+const tabs=[...document.querySelectorAll('.steps a')],panes=[...document.querySelectorAll('[data-p]')];
+const show=()=>{let h=location.hash.replace('#','');let t='1';if(/^t[1-3]$/.test(h))t=h[1];else if(h){const el=document.getElementById(h);const p=el&&el.closest('[data-p]');if(p)t=p.dataset.p}
+panes.forEach(p=>p.hidden=p.dataset.p!==t);tabs.forEach(a=>a.setAttribute('aria-selected',a.dataset.t===t));if(t==='2')drawM();
+if(/^t[1-3]$/.test(h)){const st=document.querySelector('.steps');window.scrollTo({top:Math.min(window.scrollY,st.offsetTop)})}else if(h){const el=document.getElementById(h);el&&el.scrollIntoView()}};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
